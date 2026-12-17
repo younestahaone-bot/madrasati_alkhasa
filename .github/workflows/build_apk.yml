@@ -27,20 +27,33 @@ jobs:
       - name: Ensure Android project files exist
         run: flutter create --platforms=android .
 
-      - name: Update Kotlin plugin in settings.gradle
+      - name: Fix audioplayers resource verification issue
         run: |
-          if [ -f android/settings.gradle ]; then
-            sed -i -E 's/(id "org\.jetbrains\.kotlin\.android" version ")[^"]+(")/\11.9.24\2/' android/settings.gradle || true
+          if [ -f android/app/build.gradle ]; then
+            sed -i '/buildTypes {/a \        release { shrinkResources false }' android/app/build.gradle || true
           fi
-          if [ -f android/settings.gradle.kts ]; then
-            sed -i -E 's/(id\("org\.jetbrains\.kotlin\.android"\) version ")[^"]+(")/\11.9.24\2/' android/settings.gradle.kts || true
+          if [ -f android/build.gradle ]; then
+            cat << 'EOF' >> android/build.gradle
+
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            project.android {
+                if (buildTypes.findByName('release') != null) {
+                    buildTypes.release.shrinkResources = false
+                }
+            }
+        }
+    }
+}
+EOF
           fi
 
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-shrink
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
