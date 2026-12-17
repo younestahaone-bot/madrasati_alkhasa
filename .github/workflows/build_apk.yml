@@ -24,6 +24,9 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
+      - name: Ensure Android project files exist
+        run: flutter create --platforms=android .
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -36,4 +39,3 @@ jobs:
           name: madrasati-alkhasa-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           
-
