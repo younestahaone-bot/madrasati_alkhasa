@@ -29,22 +29,18 @@ jobs:
       - name: Create Android project files
         run: flutter create --platforms=android .
 
-      - name: Update Kotlin version in Android files
+      - name: Update Kotlin plugin version in settings.gradle
         run: |
           python3 -c '
           import re, pathlib
-
-          sg = pathlib.Path("android/settings.gradle")
-          if sg.exists():
-              txt = sg.read_text(encoding="utf-8")
-              txt = re.sub(r"(id\s+[\"'\'']org\.jetbrains\.kotlin\.android[\"'\'']\s+version\s+[\"'\''])[^\"'\'']+([\"'\''])", r"\g<1>2.0.21\2", txt)
-              sg.write_text(txt, encoding="utf-8")
-
-          bg = pathlib.Path("android/build.gradle")
-          if bg.exists():
-              txt = bg.read_text(encoding="utf-8")
-              txt = re.sub(r"(ext\.kotlin_version\s*=\s*[\"'\''])[^\"'\'']+([\"'\''])", r"\g<1>2.0.21\2", txt)
-              bg.write_text(txt, encoding="utf-8")
+          p = pathlib.Path("android/settings.gradle")
+          if p.exists():
+              s = p.read_text(encoding="utf-8")
+              s = re.sub(r"(org\.jetbrains\.kotlin\.android[\"'\'']?\s*,?\s*version\s*[\"'\'']?)[^\"'\''\s)]+", r"\g<1>2.0.21", s)
+              s = re.sub(r"(id\s+[\"'\'']org\.jetbrains\.kotlin\.android[\"'\'']\s+version\s+[\"'\''])[^\"'\'']+", r"\g<1>2.0.21", s)
+              p.write_text(s, encoding="utf-8")
+              print("=== UPDATED settings.gradle ===")
+              print(s)
           '
 
       - name: Install dependencies
