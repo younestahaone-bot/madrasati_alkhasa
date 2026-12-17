@@ -27,11 +27,13 @@ jobs:
       - name: Ensure Android project files exist
         run: flutter create --platforms=android .
 
-      - name: Fix Kotlin version in Android build.gradle
+      - name: Update Kotlin plugin in settings.gradle
         run: |
-          if [ -f android/build.gradle ]; then
-            sed -i -E "s/ext\.kotlin_version\s*=\s*['\"][^'\"]+['\"]/ext.kotlin_version = '1.9.24'/g" android/build.gradle || true
-            sed -i -E "s/org\.jetbrains\.kotlin:kotlin-gradle-plugin:[^'\"]+/org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24/g" android/build.gradle || true
+          if [ -f android/settings.gradle ]; then
+            sed -i -E 's/(id "org\.jetbrains\.kotlin\.android" version ")[^"]+(")/\11.9.24\2/' android/settings.gradle || true
+          fi
+          if [ -f android/settings.gradle.kts ]; then
+            sed -i -E 's/(id\("org\.jetbrains\.kotlin\.android"\) version ")[^"]+(")/\11.9.24\2/' android/settings.gradle.kts || true
           fi
 
       - name: Install dependencies
