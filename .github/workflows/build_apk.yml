@@ -2,7 +2,9 @@ name: Build Madrasati APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
@@ -16,38 +18,16 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
-          channel: 'stable'
+          flutter-version: "3.24.0"
+          channel: "stable"
 
-      - name: Ensure Android project files exist
+      - name: Create Android project files
         run: flutter create --platforms=android .
-
-      - name: Fix audioplayers resource verification issue
-        run: |
-          if [ -f android/app/build.gradle ]; then
-            sed -i '/buildTypes {/a \        release { shrinkResources false }' android/app/build.gradle || true
-          fi
-          if [ -f android/build.gradle ]; then
-            cat << 'EOF' >> android/build.gradle
-
-subprojects {
-    afterEvaluate { project ->
-        if (project.hasProperty('android')) {
-            project.android {
-                if (buildTypes.findByName('release') != null) {
-                    buildTypes.release.shrinkResources = false
-                }
-            }
-        }
-    }
-}
-EOF
-          fi
 
       - name: Install dependencies
         run: flutter pub get
