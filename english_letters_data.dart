@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+import '../models/english_letter.dart';
+
+final List<EnglishLetter> englishLetters = [
+  const EnglishLetter(letter: 'A', word: 'Apple', meaningAr: 'تفاحة', emoji: '🍎', accentColor: Color(0xFFE05780), soundAsset: 'audio/english/letter_a.mp3', songAsset: 'audio/english/song_a.mp3'),
+  const EnglishLetter(letter: 'B', word: 'Ball', meaningAr: 'كرة', emoji: '⚽', accentColor: Color(0xFF0284C7), soundAsset: 'audio/english/letter_b.mp3', songAsset: 'audio/english/song_b.mp3'),
+  const EnglishLetter(letter: 'C', word: 'Cat', meaningAr: 'قطة', emoji: '🐱', accentColor: Color(0xFF16A34A), soundAsset: 'audio/english/letter_c.mp3', songAsset: 'audio/english/song_c.mp3'),
+  const EnglishLetter(letter: 'D', word: 'Duck', meaningAr: 'بطة', emoji: '🦆', accentColor: Color(0xFFD97706), soundAsset: 'audio/english/letter_d.mp3', songAsset: 'audio/english/song_d.mp3'),
+  const EnglishLetter(letter: 'E', word: 'Elephant', meaningAr: 'فيل', emoji: '🐘', accentColor: Color(0xFF7E22CE), soundAsset: 'audio/english/letter_e.mp3', songAsset: 'audio/english/song_e.mp3'),
+  const EnglishLetter(letter: 'F', word: 'Fish', meaningAr: 'سمكة', emoji: '🐟', accentColor: Color(0xFFEA580C), soundAsset: 'audio/english/letter_f.mp3', songAsset: 'audio/english/song_f.mp3'),
+  const EnglishLetter(letter: 'G', word: 'Giraffe', meaningAr: 'زرافة', emoji: '🦒', accentColor: Color(0xFF0D9488), soundAsset: 'audio/english/letter_g.mp3', songAsset: 'audio/english/song_g.mp3'),
+  const EnglishLetter(letter: 'H', word: 'Horse', meaningAr: 'حصان', emoji: '🐴', accentColor: Color(0xFFE05780), soundAsset: 'audio/english/letter_h.mp3', songAsset: 'audio/english/song_h.mp3'),
+  const EnglishLetter(letter: 'I', word: 'Ice Cream', meaningAr: 'آيس كريم', emoji: '🍦', accentColor: Color(0xFF0284C7), soundAsset: 'audio/english/letter_i.mp3', songAsset: 'audio/english/song_i.mp3'),
+  const EnglishLetter(letter: 'J', word: 'Juice', meaningAr: 'عصير', emoji: '🧃', accentColor: Color(0xFF16A34A), soundAsset: 'audio/english/letter_j.mp3', songAsset: 'audio/english/song_j.mp3'),
+  const EnglishLetter(letter: 'K', word: 'Kite', meaningAr: 'طائرة ورقية', emoji: '🪁', accentColor: Color(0xFFD97706), soundAsset: 'audio/english/letter_k.mp3', songAsset: 'audio/english/song_k.mp3'),
+  const EnglishLetter(letter: 'L', word: 'Lion', meaningAr: 'أسد', emoji: '🦁', accentColor: Color(0xFF7E22CE), soundAsset: 'audio/english/letter_l.mp3', songAsset: 'audio/english/song_l.mp3'),
+  const EnglishLetter(letter: 'M', word: 'Moon', meaningAr: 'قمر', emoji: '🌙', accentColor: Color(0xFFEA580C), soundAsset: 'audio/english/letter_m.mp3', songAsset: 'audio/english/song_m.mp3'),
+  const EnglishLetter(letter: 'N', word: 'Nest', meaningAr: 'عش', emoji: '🪺', accentColor: Color(0xFF0D9488), soundAsset: 'audio/english/letter_n.mp3', songAsset: 'audio/english/song_n.mp3'),
+  const EnglishLetter(letter: 'O', word: 'Orange', meaningAr: 'برتقالة', emoji: '🍊', accentColor: Color(0xFFE05780), soundAsset: 'audio/english/letter_o.mp3', songAsset: 'audio/english/song_o.mp3'),
+  const EnglishLetter(letter: 'P', word: 'Penguin', meaningAr: 'بطريق', emoji: '🐧', accentColor: Color(0xFF0284C7), soundAsset: 'audio/english/letter_p.mp3', songAsset: 'audio/english/song_p.mp3'),
+  const EnglishLetter(letter: 'Q', word: 'Queen', meaningAr: 'ملكة', emoji: '👑', accentColor: Color(0xFF16A34A), soundAsset: 'audio/english/letter_q.mp3', songAsset: 'audio/english/song_q.mp3'),
+  const EnglishLetter(letter: 'R', word: 'Rabbit', meaningAr: 'أرنب', emoji: '🐰', accentColor: Color(0xFFD97706), soundAsset: 'audio/english/letter_r.mp3', songAsset: 'audio/english/song_r.mp3'),
+  const EnglishLetter(letter: 'S', word: 'Sun', meaningAr: 'شمس', emoji: '☀️', accentColor: Color(0xFF7E22CE), soundAsset: 'audio/english/letter_s.mp3', songAsset: 'audio/english/song_s.mp3'),
+  const EnglishLetter(letter: 'T', word: 'Tree', meaningAr: 'شجرة', emoji: '🌳', accentColor: Color(0xFFEA580C), soundAsset: 'audio/english/letter_t.mp3', songAsset: 'audio/english/song_t.mp3'),
+  const EnglishLetter(letter: 'U', word: 'Umbrella', meaningAr: 'مظلة', emoji: '☂️', accentColor: Color(0xFF0D9488), soundAsset: 'audio/english/letter_u.mp3', songAsset: 'audio/english/song_u.mp3'),
+  const EnglishLetter(letter: 'V', word: 'Van', meaningAr: 'شاحنة صغيرة', emoji: '🚐', accentColor: Color(0xFFE05780), soundAsset: 'audio/english/letter_v.mp3', songAsset: 'audio/english/song_v.mp3'),
+  const EnglishLetter(letter: 'W', word: 'Watermelon', meaningAr: 'بطيخ', emoji: '🍉', accentColor: Color(0xFF0284C7), soundAsset: 'audio/english/letter_w.mp3', songAsset: 'audio/english/song_w.mp3'),
+  const EnglishLetter(letter: 'X', word: 'Xylophone', meaningAr: 'إكسيليفون', emoji: '🎶', accentColor: Color(0xFF16A34A), soundAsset: 'audio/english/letter_x.mp3', songAsset: 'audio/english/song_x.mp3'),
+  const EnglishLetter(letter: 'Y', word: 'Yellow', meaningAr: 'أصفر', emoji: '⭐', accentColor: Color(0xFFD97706), soundAsset: 'audio/english/letter_y.mp3', songAsset: 'audio/english/song_y.mp3'),
+  const EnglishLetter(letter: 'Z', word: 'Zebra', meaningAr: 'حمار وحشي', emoji: '🦓', accentColor: Color(0xFF7E22CE), soundAsset: 'audio/english/letter_z.mp3', songAsset: 'audio/english/song_z.mp3'),
+];
