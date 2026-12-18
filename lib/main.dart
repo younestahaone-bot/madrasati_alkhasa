@@ -15,7 +15,6 @@ class MadrasatiApp extends StatelessWidget {
       title: 'مدرستي الخاصة',
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: 'Arial',
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00B4D8)),
       ),
       home: const Directionality(
@@ -36,25 +35,25 @@ class HomeScreen extends StatelessWidget {
         'الحروف العربية',
         Icons.abc,
         const Color(0xFFFF7B54),
-        const ArabicLettersScreen()
+        const ArabicLettersScreen(),
       ),
       (
         'English Letters',
         Icons.translate,
         const Color(0xFF4CC9F0),
-        const EnglishLettersScreen()
+        const EnglishLettersScreen(),
       ),
       (
         'الألعاب الممتعة',
         Icons.sports_esports,
         const Color(0xFF7209B7),
-        const GamesScreen()
+        const GamesScreen(),
       ),
       (
         'نصائح جميلة',
         Icons.lightbulb,
         const Color(0xFFFFB703),
-        const TipsScreen()
+        const TipsScreen(),
       ),
     ];
 
@@ -78,14 +77,16 @@ class HomeScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 8),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 14,
+                  ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.06),
+                        color: Colors.black.withValues(alpha: 0.06),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -148,7 +149,7 @@ class HomeScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
-                                color: color.withOpacity(0.35),
+                                color: color.withValues(alpha: 0.35),
                                 blurRadius: 10,
                                 offset: const Offset(0, 6),
                               ),
@@ -160,11 +161,10 @@ class HomeScreen extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.25),
+                                  color: Colors.white.withValues(alpha: 0.25),
                                   shape: BoxShape.circle,
                                 ),
-                                child:
-                                    Icon(icon, size: 42, color: Colors.white),
+                                child: Icon(icon, size: 42, color: Colors.white),
                               ),
                               const SizedBox(height: 12),
                               Text(
@@ -197,10 +197,10 @@ class ArabicLettersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final letters = [
+    const letters = [
       'أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر',
       'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف',
-      'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و', 'ي'
+      'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و', 'ي',
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('الحروف العربية')),
@@ -268,12 +268,18 @@ class EnglishLettersScreen extends StatelessWidget {
   }
 }
 
-class GamesScreen extends StatefulWidget {
-  const GamesScreen({super.key});
+class QuizQuestion {
+  final String question;
+  final List<String> options;
+  final String answer;
 
-  @override
-  State<GamesScreen> createState() => _GamesScreenState();
+  const QuizQuestion({
+    required this.question,
+    required this.options,
+    required this.answer,
+  });
 }
+
 class GamesScreen extends StatefulWidget {
   const GamesScreen({super.key});
 
@@ -282,27 +288,27 @@ class GamesScreen extends StatefulWidget {
 }
 
 class _GamesScreenState extends State<GamesScreen> {
-  final List> _questions = [
-    {
-      'question': 'كم عدد التفاحات؟ 🍎 🍎 🍎',
-      'options': <String>['2', '3', '4'],
-      'answer': '3',
-    },
-    {
-      'question': 'ما لون الموز؟ 🍌',
-      'options': <String>['أصفر', 'أزرق', 'أحمر'],
-      'answer': 'أصفر',
-    },
-    {
-      'question': 'كم عدد النجوم؟ ⭐ ⭐',
-      'options': <String>['1', '2', '5'],
-      'answer': '2',
-    },
-    {
-      'question': 'أين الحيوان الذي يقول مياو؟',
-      'options': <String>['🐱', '🐶', '🐮'],
-      'answer': '🐱',
-    },
+  static const List<QuizQuestion> _questions = [
+    QuizQuestion(
+      question: 'كم عدد التفاحات؟ 🍎 🍎 🍎',
+      options: ['2', '3', '4'],
+      answer: '3',
+    ),
+    QuizQuestion(
+      question: 'ما لون الموز؟ 🍌',
+      options: ['أصفر', 'أزرق', 'أحمر'],
+      answer: 'أصفر',
+    ),
+    QuizQuestion(
+      question: 'كم عدد النجوم؟ ⭐ ⭐',
+      options: ['1', '2', '5'],
+      answer: '2',
+    ),
+    QuizQuestion(
+      question: 'أين الحيوان الذي يقول مياو؟',
+      options: ['🐱', '🐶', '🐮'],
+      answer: '🐱',
+    ),
   ];
 
   int _currentIndex = 0;
@@ -310,7 +316,7 @@ class _GamesScreenState extends State<GamesScreen> {
   String _feedback = '';
 
   void _checkAnswer(String selected) {
-    final String correct = _questions[_currentIndex]['answer'] as String;
+    final correct = _questions[_currentIndex].answer;
     setState(() {
       if (selected == correct) {
         _score++;
@@ -330,8 +336,7 @@ class _GamesScreenState extends State<GamesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final Map<String, Object> q = _questions[_currentIndex];
-    final List<String> options = q['options'] as List<String>;
+    final q = _questions[_currentIndex];
 
     return Scaffold(
       appBar: AppBar(title: const Text('الألعاب الممتعة')),
@@ -352,7 +357,7 @@ class _GamesScreenState extends State<GamesScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  q['question'] as String,
+                  q.question,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 24,
@@ -362,7 +367,7 @@ class _GamesScreenState extends State<GamesScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            ...options.map(
+            ...q.options.map(
               (opt) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: SizedBox(
@@ -400,13 +405,12 @@ class _GamesScreenState extends State<GamesScreen> {
   }
 }
 
-
 class TipsScreen extends StatelessWidget {
   const TipsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final tips = [
+    const tips = [
       ('اغسل يديك', 'اغسل يديك بالماء والصابون قبل الأكل وبعده 🧼'),
       ('نظف أسنانك', 'فرّش أسنانك في الصباح وقبل النوم 🪥'),
       ('اشرب الماء', 'شرب الماء يجعلك نشيطاً وصحياً 💧'),
@@ -424,14 +428,21 @@ class TipsScreen extends StatelessWidget {
           return Card(
             margin: const EdgeInsets.only(bottom: 12),
             color: const Color(0xFFFFF8E1),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             child: ListTile(
-              leading: const Icon(Icons.star, color: Color(0xFFFFB703), size: 32),
+              leading: const Icon(
+                Icons.star,
+                color: Color(0xFFFFB703),
+                size: 32,
+              ),
               title: Text(
                 title,
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               subtitle: Text(body, style: const TextStyle(fontSize: 15)),
             ),
