@@ -274,27 +274,33 @@ class GamesScreen extends StatefulWidget {
   @override
   State<GamesScreen> createState() => _GamesScreenState();
 }
+class GamesScreen extends StatefulWidget {
+  const GamesScreen({super.key});
+
+  @override
+  State<GamesScreen> createState() => _GamesScreenState();
+}
 
 class _GamesScreenState extends State<GamesScreen> {
   final List> _questions = [
     {
       'question': 'كم عدد التفاحات؟ 🍎 🍎 🍎',
-      'options': ['2', '3', '4'],
+      'options': <String>['2', '3', '4'],
       'answer': '3',
     },
     {
       'question': 'ما لون الموز؟ 🍌',
-      'options': ['أصفر', 'أزرق', 'أحمر'],
+      'options': <String>['أصفر', 'أزرق', 'أحمر'],
       'answer': 'أصفر',
     },
     {
       'question': 'كم عدد النجوم؟ ⭐ ⭐',
-      'options': ['1', '2', '5'],
+      'options': <String>['1', '2', '5'],
       'answer': '2',
     },
     {
       'question': 'أين الحيوان الذي يقول مياو؟',
-      'options': ['🐱', '🐶', '🐮'],
+      'options': <String>['🐱', '🐶', '🐮'],
       'answer': '🐱',
     },
   ];
@@ -304,7 +310,7 @@ class _GamesScreenState extends State<GamesScreen> {
   String _feedback = '';
 
   void _checkAnswer(String selected) {
-    final correct = _questions[_currentIndex]['answer'];
+    final String correct = _questions[_currentIndex]['answer'] as String;
     setState(() {
       if (selected == correct) {
         _score++;
@@ -324,8 +330,8 @@ class _GamesScreenState extends State<GamesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final q = _questions[_currentIndex];
-    final options = q['options'] as List<String>;
+    final Map<String, Object> q = _questions[_currentIndex];
+    final List<String> options = q['options'] as List<String>;
 
     return Scaffold(
       appBar: AppBar(title: const Text('الألعاب الممتعة')),
@@ -341,14 +347,17 @@ class _GamesScreenState extends State<GamesScreen> {
             Card(
               color: const Color(0xFFF3E5F5),
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20)),
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  q['question'],
+                  q['question'] as String,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      fontSize: 24, fontWeight: FontWeight.bold),
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
@@ -390,6 +399,7 @@ class _GamesScreenState extends State<GamesScreen> {
     );
   }
 }
+
 
 class TipsScreen extends StatelessWidget {
   const TipsScreen({super.key});
