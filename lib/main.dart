@@ -1141,4 +1141,158 @@ class TipsScreen extends StatelessWidget {
     );
   }
 }
+class ChantItem {
+  final String title;
+  final String subtitle;
+  final String emoji;
+  final String assetPath; // relative to assets/ for AssetSource
+  final String lyricsPreview;
+
+  const ChantItem({
+    required this.title,
+    required this.subtitle,
+    required this.emoji,
+    required this.assetPath,
+    required this.lyricsPreview,
+  });
+}
+
+class ChantsScreen extends StatefulWidget {
+  const ChantsScreen({super.key});
+
+  @override
+  State<ChantsScreen> createState() => _ChantsScreenState();
+}
+
+class _ChantsScreenState extends State<ChantsScreen> {
+  String? _playingAsset;
+
+  static const List<ChantItem> _chants = [
+    ChantItem(
+      title: 'طلع البدر يا قمر',
+      subtitle: 'موسيقى هادئة لوقت النوم',
+      emoji: '🌙',
+      assetPath: 'audio/chants/moon.mp3',
+      lyricsPreview: 'يا قمرنا الجميل، نورك يملا الليل...',
+    ),
+    ChantItem(
+      title: 'ألوان قوس المطر',
+      subtitle: 'إيقاع خفيف لتعلم الألوان',
+      emoji: '🌈',
+      assetPath: 'audio/chants/rainbow.mp3',
+      lyricsPreview: 'أحمر وأصفر وأخضر، في السماء ننظر...',
+    ),
+    ChantItem(
+      title: 'صباح الخير يا أصحابي',
+      subtitle: 'بداية يوم نشيط',
+      emoji: '☀️',
+      assetPath: 'audio/chants/morning.mp3',
+      lyricsPreview: 'صحينا بدري نغسل إيدينا، ونبتسم دايماً...',
+    ),
+    ChantItem(
+      title: 'أصدقاء الغابة',
+      subtitle: 'أصوات حيوانات لطيفة',
+      emoji: '🐾',
+      assetPath: 'audio/chants/animals.mp3',
+      lyricsPreview: 'القطة تموء والأرنب يقفز...',
+    ),
+  ];
+
+  @override
+  void dispose() {
+    VoiceService.instance.stopAll();
+    super.dispose();
+  }
+
+  Future<void> _toggleChant(ChantItem item) async {
+    if (_playingAsset == item.assetPath) {
+      await VoiceService.instance.stopAll();
+      if (mounted) setState(() => _playingAsset = null);
+      return;
+    }
+
+    final ok = await VoiceService.instance.playAssetChant(item.assetPath);
+    if (!ok) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('ارفع ملف النشيد في assets/${item.assetPath}'),
+          ),
+        );
+      }
+      return;
+    }
+
+    if (mounted) setState(() => _playingAsset = item.assetPath);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('أناشيد الأطفال'),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              await VoiceService.instance.stopAll();
+              if (mounted) setState(() => _playingAsset = null);
+            },
+            icon: const Icon(Icons.stop_circle_outlined),
+            tooltip: 'إيقاف التشغيل',
+          ),
+        ],
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(14),
+        itemCount: _chants.length,
+        itemBuilder: (context, index) {
+          final item = _chants[index];
+          final isPlaying = _playingAsset == item.assetPath;
+
+          return Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            color: isPlaying ? const Color(0xFFFCE7F3) : const Color(0xFFFDF4FF),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(14),
+              leading: CircleAvatar(
+                radius: 26,
+                backgroundColor: const Color(0xFFEC4899),
+                child: Text(item.emoji, style: const TextStyle(fontSize: 24)),
+              ),
+              title: Text(
+                item.title,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.subtitle),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.lyricsPreview,
+                      style: const TextStyle(fontSize: 13, color: Colors.black54),
+                    ),
+                  ],
+                ),
+              ),
+              trailing: IconButton(
+                icon: Icon(
+                  isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
+                  color: const Color(0xFFDB2777),
+                  size: 38,
+                ),
+                onPressed: () => _toggleChant(item),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
 
