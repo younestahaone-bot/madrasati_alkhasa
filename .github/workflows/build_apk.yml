@@ -29,13 +29,36 @@ jobs:
 
       - name: Align Kotlin version
         run: |
-          if [ -f android/settings.gradle ]; then
-            sed -i -E 's/(org\.jetbrains\.kotlin\.android["'\''][[:space:]]+version[[:space:]]+["'\''])[0-9]+\.[0-9]+\.[0-9]+/\12.0.21/g' android/settings.gradle
-            grep -n "kotlin" android/settings.gradle || true
-          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
 
-      - name: Get dependencies
-        run: flutter pub get
+          kotlin_ver = "2.1.0"
+          for rel in ["android/settings.gradle", "android/settings.gradle.kts", "android/build.gradle", "android/build.gradle.kts"]:
+              p = Path(rel)
+              if not p.exists():
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              new_txt = re.sub(
+                  r'(org\.jetbrains\.kotlin\.android["\']?\s*(?:version)?\s*["\']?)(\d+\.\d+\.\d+)',
+                  rf'\g<1>{kotlin_ver}',
+                  txt,
+              )
+              new_txt = re.sub(
+                  r'(ext\.kotlin_version\s*=\s*["\'])(\d+\.\d+\.\d+)(["\'])',
+                  rf'\g<1>{kotlin_ver}\g<3>',
+                  new_txt,
+              )
+              if new_txt != txt:
+                  p.write_text(new_txt, encoding="utf-8")
+                  print(f"Updated {rel} -> {kotlin_ver}")
+          PY
+          grep -n "kotlin" android/settings.gradle android/build.gradle 2>/dev/null || true
+
+      - name: Clean and get dependencies
+        run: |
+          flutter clean
+          flutter pub get
 
       - name: Build release APK
         run: flutter build apk --release
