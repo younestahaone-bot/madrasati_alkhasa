@@ -27,6 +27,19 @@ jobs:
       - name: Ensure Android project files
         run: flutter create --platforms=android .
 
+      - name: Ensure Android project files
+        run: flutter create --platforms=android .
+
+      - name: Align Kotlin version
+        run: |
+          if [ -f android/settings.gradle ]; then
+            sed -i -E 's/(org\.jetbrains\.kotlin\.android" version ")[0-9]+\.[0-9]+\.[0-9]+/\12.0.21/g' android/settings.gradle || true
+          fi
+
+      - name: Get dependencies
+        run: flutter pub get
+        
+
       - name: Get dependencies
         run: flutter pub get
 
