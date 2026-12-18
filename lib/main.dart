@@ -398,8 +398,8 @@ class ArabicLettersScreen extends StatelessWidget {
                               final ok = await VoiceService.instance
                                   .playAssetChant(chantPath);
                               if (!ok && context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
+                                                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
                                     content: Text(
                                       'أضف ملف الأنشودة في assets/$chantPath لتشغيله',
                                     ),
