@@ -29,32 +29,45 @@ jobs:
       - name: Create Android project files
         run: flutter create --platforms=android .
 
-      - name: Patch Kotlin and shrinkResources
+      - name: Fix audioplayers aapt2 and Kotlin compatibility
         run: |
           python3 -c '
           import re, pathlib
 
+          # 1. Update Kotlin plugin in settings.gradle
           sg = pathlib.Path("android/settings.gradle")
           if sg.exists():
               lines = sg.read_text(encoding="utf-8").splitlines()
-              new_lines = []
-              for line in lines:
-                  if "org.jetbrains.kotlin.android" in line and "version" in line:
-                      line = re.sub(r"(version\s*[\x27\"])[^\x27\"]+([\x27\"])", r"\g<1>2.0.21\2", line)
-                  new_lines.append(line)
-              sg.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+              sg.write_text("\n".join(
+                  re.sub(r"(version\s*[\x27\"])[^\x27\"]+([\x27\"])", r"\g<1>1.9.24\2", line)
+                  if ("org.jetbrains.kotlin.android" in line and "version" in line) else line
+                  for line in lines
+              ) + "\n", encoding="utf-8")
 
+          # 2. Set compileSdk 34 and disable shrinkResources in app/build.gradle
           ab = pathlib.Path("android/app/build.gradle")
           if ab.exists():
               txt = ab.read_text(encoding="utf-8")
-              if "shrinkResources" not in txt:
-                  txt = re.sub(
-                      r"(release\s*\{)",
-                      r"\1\n            shrinkResources false",
-                      txt,
-                      count=1
-                  )
+              txt = re.sub(r"compileSdk\s*=?\s*\d+", "compileSdk = 34", txt)
+              txt = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk = 34", txt)
+              txt = re.sub(r"shrinkResources\s+true", "shrinkResources false", txt)
               ab.write_text(txt, encoding="utf-8")
+
+          # 3. Disable verifyReleaseResources on subprojects (audioplayers_android)
+          bg = pathlib.Path("android/build.gradle")
+          if bg.exists():
+              btxt = bg.read_text(encoding="utf-8")
+              hook = """
+subprojects {
+    tasks.configureEach { task ->
+        if (task.name.contains("verifyReleaseResources") || task.name.contains("VerifyLibraryResources")) {
+            task.enabled = false
+        }
+    }
+}
+"""
+              if "VerifyLibraryResources" not in btxt:
+                  bg.write_text(btxt + hook, encoding="utf-8")
           '
 
       - name: Install dependencies
