@@ -1,56 +1,39 @@
-name: Build Madrasati APK
+name: Build APK
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Flutter
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.24.0"
           channel: "stable"
 
-      - name: Create Android project files
-        run: flutter create --platforms=android .
-
-      - name: Fix Kotlin and Gradle settings
-        run: |
-          set -e
-          if [ -f android/settings.gradle ]; then
-            sed -i -E 's/(org\.jetbrains\.kotlin\.android["'\'']?\s*,?\s*version\s*["'\'']?)[^"'\''\s)]+/\11.9.24/g' android/settings.gradle || true
-          fi
-          if [ -f android/app/build.gradle ]; then
-            sed -i -E 's/compileSdk\s*=?\s*[0-9]+/compileSdk = 34/g' android/app/build.gradle || true
-            sed -i -E 's/targetSdk\s*=?\s*[0-9]+/targetSdk = 34/g' android/app/build.gradle || true
-            sed -i -E 's/shrinkResources\s+true/shrinkResources false/g' android/app/build.gradle || true
-          fi
-
-      - name: Install dependencies
+      - name: Get packages
         run: flutter pub get
 
       - name: Build release APK
-        run: flutter build apk --release --no-shrink
+        run: flutter build apk --release
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: madrasati-alkhasa-apk
+          name: madrasati-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
           
