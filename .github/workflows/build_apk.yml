@@ -55,6 +55,24 @@ jobs:
           PY
           grep -n "kotlin" android/settings.gradle android/build.gradle 2>/dev/null || true
 
+      - name: Set Android minSdk to 24
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          for rel in ["android/app/build.gradle", "android/app/build.gradle.kts"]:
+              p = Path(rel)
+              if not p.exists():
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              new_txt = re.sub(r'(minSdk(?:Version)?\s*=?\s*)\d+', r'\g<1>24', txt)
+              new_txt = re.sub(r'(flutter\.minSdkVersion)', '24', new_txt)
+              if new_txt != txt:
+                  p.write_text(new_txt, encoding="utf-8")
+                  print(f"Updated {rel} -> minSdk 24")
+          PY
+
       - name: Clean and get dependencies
         run: |
           flutter clean
@@ -68,4 +86,5 @@ jobs:
         with:
           name: madrasati-alkhasa-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
           
